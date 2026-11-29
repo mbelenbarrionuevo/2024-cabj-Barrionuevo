@@ -23,6 +23,11 @@ TurnManager >> decrementTurnsOfSpaceship [
 		put: (turnsToSkip at: currentSpaceship) - 1
 ]
 
+{ #category : 'accessing' }
+TurnManager >> hasAnySpaceshipWithTurbines [
+	^ spaceships anySatisfy: [ :aSpaceship | aSpaceship hasTurbines ]
+]
+
 { #category : 'initialization' }
 TurnManager >> initializeManage: collectionOfSpaceships [
 
@@ -54,12 +59,12 @@ TurnManager >> nextSpaceship [
 
 { #category : 'action' }
 TurnManager >> nextTurn [
-	| hasAnySpaceshipWithTurbines |
+	
 	self nextSpaceship.
 	
-	 hasAnySpaceshipWithTurbines := spaceships anySatisfy: [ :aSpaceship | aSpaceship hasTurbines ].
-    hasAnySpaceshipWithTurbines ifFalse: [ 
-        Error signal: 'All spaceships have lost their turbines' ].
+	self hasAnySpaceshipWithTurbines ifFalse: [ 
+		Error signal: 'All spaceships have lost their turbines' ].
+	 
 	[ (turnsToSkip at: currentSpaceship) > 0 or: [ currentSpaceship hasTurbines not ] ] whileTrue: [
 		currentSpaceship hasTurbines ifTrue: [ self decrementTurnsOfSpaceship ].
 		self nextSpaceship ]

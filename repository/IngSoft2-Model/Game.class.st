@@ -184,9 +184,11 @@ Game >> moveSpaceship [
 	self move: currentSpaceship a: throwResult.
 	cellToEnter := board at: currentPosition cell.
 	cellToEnter applyEffectTo: currentSpaceship on: self.
-	currentPosition = finishLine ifTrue: [
+	
+	(currentPosition = finishLine or: [ turnManager hasAnySpaceshipWithTurbines not ]) ifTrue: [
 			dice := GameOver new.
 			^ self spaceships positionsOfSpaceships ].
+	
 	turnManager nextTurn
 ]
 
