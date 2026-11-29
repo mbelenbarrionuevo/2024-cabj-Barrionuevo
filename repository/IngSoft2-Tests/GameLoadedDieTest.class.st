@@ -501,3 +501,21 @@ GameLoadedDieTest >> test23SpaceshipThrowsMaxRollGetsNegativeRewardCapacityDecre
     self assert: spaceship amountOfFuel equals: 7.
 
 ]
+
+{ #category : 'fuelTests' }
+GameLoadedDieTest >> testWhenSpaceshipRunsOutOfFuelLosesOneTurbine [ 
+	| aGame spaceship |
+	aLoadedDie := LoadedDie of: #( 3 ).
+	aGame := Game
+		         numberOfSpaceships: 1
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
+	spaceship := aGame spaceships resolve: 1.
+
+	aGame moveSpaceship. "Gasta 3 de nafta (le quedan 3)"
+	aGame moveSpaceship. "Gasta 3 de nafta -> llega a 0 -> pierde 1 turbina"
+
+	self assert: spaceship turbines equals: 2
+
+]

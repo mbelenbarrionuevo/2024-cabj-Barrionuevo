@@ -1257,3 +1257,27 @@ GameCardTest >> test45SpaceshipPlaysReversePolarityOnHyperJumpThenAllOtherSpaces
 	result at: 2 put: 15.
 	self assert: aGame spaceships cellsOfSpaceships equals: result
 ]
+
+{ #category : 'ally' }
+GameCardTest >> testWhenAllysRunOutOfFuelThenBothLoseOneTurbine [ 
+	| aGame spaceshipOne spaceshipTwo |
+	aLoadedDie := LoadedDie of: #( 7 7 ).
+	aGame := Game 
+		numberOfSpaceships: 2 
+		with: aBoardCreator 
+		playWith: aLoadedDie 
+		andGameDeck: gameDeck.
+	
+	spaceshipOne := aGame spaceships resolve: 1.
+	spaceshipTwo := aGame spaceships resolve: 2.
+	
+	aGame usePermanentCard: AllyCard toDoEffectFor: 2.
+	aGame moveSpaceship.
+	aGame moveSpaceship.
+	aGame moveSpaceship.
+	aGame moveSpaceship. "En este 4to turno se agota el combustible aliado"
+
+	self assert: spaceshipOne turbines equals: 2.
+	self assert: spaceshipTwo turbines equals: 2
+
+]

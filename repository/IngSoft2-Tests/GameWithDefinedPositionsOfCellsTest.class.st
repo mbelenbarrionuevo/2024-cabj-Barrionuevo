@@ -392,3 +392,81 @@ GameWithDefinedPositionsOfCellsTest >> test11SpaceshipFallsOnBlackHoleWithoutFue
 	self assert: aGame spaceships lapsOfSpaceships equals: resultLaps.
 	
 ]
+
+{ #category : 'black hole' }
+GameWithDefinedPositionsOfCellsTest >> testSpaceshipEntersBlackHoleLosesOneTurbine [ 
+	| aGame spaceshipOne |
+	aLoadedDie := LoadedDie of: #( 5 ).
+	aGame := Game
+		         numberOfSpaceships: 1
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
+	spaceshipOne := aGame spaceships resolve: 1.
+
+	aGame moveSpaceship. "Saca 5, cae en la casilla 6 (BlackHole) -> pierde 1 turbina"
+
+	self assert: spaceshipOne turbines equals: 2
+
+]
+
+{ #category : 'hyper gravity' }
+GameWithDefinedPositionsOfCellsTest >> testSpaceshipFailsToExitHyperGravityLosesOneTurbine [ 
+	| aGame spaceshipOne |
+	aLoadedDie := LoadedDie of: #( 7 2 ).
+	aGame := Game
+		         numberOfSpaceships: 1
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
+	spaceshipOne := aGame spaceships resolve: 1.
+
+	aGame moveSpaceship. "Saca 7, cae en la casilla 8 (HyperGravity)"
+	aGame moveSpaceship. "Saca 2 (< 3), no supera la gravedad -> pierde 1 turbina"
+
+	self assert: spaceshipOne turbines equals: 2
+
+]
+
+{ #category : 'black hole' }
+GameWithDefinedPositionsOfCellsTest >> testSpaceshipFallsOnBlackHoleAndDepletesFuelLosingTwoTurbines [ 
+	| aGame spaceshipOne |
+	aLoadedDie := LoadedDie of: #( 9 6 ).
+	aGame := Game
+		         numberOfSpaceships: 1
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
+	spaceshipOne := aGame spaceships resolve: 1.
+
+	aGame moveSpaceship. "Llega a casilla 10, le quedan 9 de nafta"
+	aGame moveSpaceship. "Cae en BlackHole (-1 turbina), retrocede 4 y agota nafta (-1 turbina)"
+
+	self assert: spaceshipOne turbines equals: 1
+
+]
+
+{ #category : 'moon walk' }
+GameWithDefinedPositionsOfCellsTest >> testSpaceshipWithZeroTurbinesCanStillBeMovedByMoonWalk [ 
+	| aGame spaceshipOne spaceshipTwo |
+	aLoadedDie := LoadedDie of: #( 9 6 ).
+	aGame := Game
+		         numberOfSpaceships: 2
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
+	spaceshipOne := aGame spaceships resolve: 1.
+	spaceshipTwo := aGame spaceships resolve: 2.
+
+	aGame moveSpaceship. "Nave 1 avanza a la casilla 10 (1 + 9)"
+	
+	"Nave 1 pierde sus turbinas y queda fuera de carrera"
+	spaceshipOne loseTurbine; loseTurbine; loseTurbine.
+	self deny: spaceshipOne hasTurbines.
+
+	aGame moveSpaceship. "Nave 2 avanza a la casilla 7 (1 + 6 = 7: MoonWalk)"
+	"El MoonWalk empuja a todas las demás naves 4 casillas hacia atrás: 10 - 4 = 6"
+
+	self assert: spaceshipOne position cell equals: 6
+
+]
