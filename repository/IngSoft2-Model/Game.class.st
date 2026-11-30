@@ -201,12 +201,6 @@ Game >> removeTheCard: arg1 andSaveTheLastInstantCardPlayed: arg2 [
 		removeACard: arg1
 ]
 
-{ #category : 'initialization' }
-Game >> resetSpaceshipsToCellOne [
-
-	spaceships each: [ :arg1 | arg1 resetToOne ]
-]
-
 { #category : 'results' }
 Game >> rewardManager [
     ^ rewardManager ifNil: [ rewardManager := RewardManager withRandomProvider: Random new ]

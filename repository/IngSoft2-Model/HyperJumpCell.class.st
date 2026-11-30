@@ -4,17 +4,16 @@ Class {
 	#instVars : [
 		'collectionOfValues',
 		'currentValue',
-		'conversor',
-		'previousValue'
+		'conversor'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
 
 { #category : 'instance creation' }
-HyperJumpCell class >> withConversor: aConversor andValues: aCollection [
+HyperJumpCell class >> withConversor: arg1 andValues: arg2 [
 
-	^ self new initializeWithConversor: aConversor andValues: aCollection
+	^ self new initializeWithConversor: arg1 andValues: arg2
 ]
 
 { #category : 'action' }
@@ -22,25 +21,25 @@ HyperJumpCell >> applyEffectToAll: targets on: aGame [
 	| jumpDistance |
 	targets ifEmpty: [ ^ self ].
 	jumpDistance := conversor convert: currentValue.
-	previousValue := currentValue.
+	
 	self nextValue.
 	targets do: [ :target | aGame move: target a: jumpDistance ]
 ]
 
 { #category : 'initialization' }
-HyperJumpCell >> initializeWithConversor: aConversor andValues: aCollection [
+HyperJumpCell >> initializeWithConversor: arg1 andValues: arg2 [
 
-	conversor := aConversor.
-	collectionOfValues := aCollection.
+	conversor := arg1.
+	collectionOfValues := arg2.
 	currentValue := collectionOfValues at: 1
 ]
 
 { #category : 'accessing' }
 HyperJumpCell >> nextValue [
 
-	| currentIndex nextIndex |
-	currentIndex := collectionOfValues indexOf: currentValue.
-	nextIndex := currentIndex + 1.
-	nextIndex > collectionOfValues size ifTrue: [ nextIndex := 1 ].
-	currentValue := collectionOfValues at: nextIndex
+	| tmp1 tmp2 |
+	tmp1 := collectionOfValues indexOf: currentValue.
+	tmp2 := tmp1 + 1.
+	tmp2 > collectionOfValues size ifTrue: [ tmp2 := 1 ].
+	currentValue := collectionOfValues at: tmp2
 ]
