@@ -396,7 +396,7 @@ GameWithDefinedPositionsOfCellsTest >> test11SpaceshipFallsOnBlackHoleWithoutFue
 { #category : 'black hole' }
 GameWithDefinedPositionsOfCellsTest >> testSpaceshipEntersBlackHoleLosesOneTurbine [ 
 	| aGame spaceshipOne |
-	aLoadedDie := LoadedDie of: #( 5 ).
+	aLoadedDie := LoadedDie of: #( 5 6 ).
 	aGame := Game
 		         numberOfSpaceships: 1
 		         with: aBoardCreator
@@ -404,7 +404,7 @@ GameWithDefinedPositionsOfCellsTest >> testSpaceshipEntersBlackHoleLosesOneTurbi
 		         andGameDeck: gameDeck.
 	spaceshipOne := aGame spaceships resolve: 1.
 
-	aGame moveSpaceship. "Saca 5, cae en la casilla 6 (BlackHole) -> pierde 1 turbina"
+	aGame moveSpaceship. 
 
 	self assert: spaceshipOne turbines equals: 2
 
