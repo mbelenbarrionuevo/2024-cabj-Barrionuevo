@@ -9,6 +9,13 @@ Class {
 }
 
 { #category : 'instance creation' }
+RedoCard class >> resolveTarget: aTarget in: aGame [
+	^ aGame lastCardPlayed
+		  ifNil: [ aTarget ]
+		  ifNotNil: [ :lastCard | lastCard resolveTarget: aTarget in: aGame ]
+]
+
+{ #category : 'instance creation' }
 RedoCard class >> toDoEffectFor: anIdOrCard [
 
 	^ self new initializeToDoEffectFor: anIdOrCard

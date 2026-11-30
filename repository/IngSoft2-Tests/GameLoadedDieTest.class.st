@@ -481,25 +481,42 @@ GameLoadedDieTest >> test22SpaceshipLoosesOneFuelBecauseOfMaxDiceThrow [
 ]
 
 { #category : 'fuelTests' }
-GameLoadedDieTest >> test23SpaceshipThrowsMaxRollGetsNegativeRewardCapacityDecreases [
+GameLoadedDieTest >> test23SpaceshipThrowsMaxRollGetsNegativeRewardLosesOneFuel [
     | aGame spaceship aRewardManager |
-    aLoadedDie := LoadedDie of: #( 4 ).
-    aGame := Game
-                 numberOfSpaceships: 1
-                 with: aBoardCreator
-                 playWith: aLoadedDie
-                 andGameDeck: gameDeck.
+	aLoadedDie := LoadedDie of: #( 4 ).
+	aGame := Game
+		         numberOfSpaceships: 1
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
 
-    aRewardManager := RewardManager withRandomProvider: (LoadedRandomProvider with: #( 0.9 )).
-    aGame rewardManager: aRewardManager.
+	aRewardManager := RewardManager withRandomProvider: (LoadedRandomProvider with: #( 0.9 )).
+	aGame rewardManager: aRewardManager.
 
-    aGame moveSpaceship.
-    aGame reloadSpaceship.
+	aGame moveSpaceship.
+	spaceship := aGame spaceships resolve: 1.
 
-    spaceship := aGame spaceships ranking at: 1.
-    
-    self assert: spaceship amountOfFuel equals: 7.
+	self assert: spaceship amountOfFuel equals: 3
+]
 
+{ #category : 'fuelTests' }
+GameLoadedDieTest >> test23bSpaceshipThrowsMaxRollGetsNegativeRewardCapacityRemainsUnchanged [
+	| aGame spaceship aRewardManager |
+	aLoadedDie := LoadedDie of: #( 4 ).
+	aGame := Game
+		         numberOfSpaceships: 1
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
+
+	aRewardManager := RewardManager withRandomProvider: (LoadedRandomProvider with: #( 0.9 )).
+	aGame rewardManager: aRewardManager.
+
+	aGame moveSpaceship.
+	aGame reloadSpaceship.
+	spaceship := aGame spaceships resolve: 1.
+
+	self assert: spaceship amountOfFuel equals: 8
 ]
 
 { #category : 'fuelTests' }

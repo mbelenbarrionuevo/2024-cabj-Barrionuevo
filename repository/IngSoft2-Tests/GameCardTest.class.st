@@ -648,16 +648,15 @@ GameCardTest >> test26RepeatCardRepeatsHyperGravityThenSpaceshipMovesWithoutImpe
 ]
 
 { #category : 'spaceshipCardHand' }
-GameCardTest >> test27WhenACardThatIsNotInHandTriesToActivateThenDoesNotDoTheEffectOfIt [
+GameCardTest >> test27WhenACardThatIsNotInHandTriesToActivateThenErrorIsThrown [
 
-	| result aGame |
+	| aGame |
 	aLoadedDie := LoadedDie of: #( 14 12 12 1 ).
-	
-	aGame := Game 
-		numberOfSpaceships: 3 
-		with: aBoardCreator 
-		playWith: aLoadedDie 
-		andGameDeck: gameDeck.
+	aGame := Game
+		         numberOfSpaceships: 3
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
 
 	aGame usePermanentCard: AccelerationCard toDoEffectFor: nil.
 	aGame
@@ -667,15 +666,11 @@ GameCardTest >> test27WhenACardThatIsNotInHandTriesToActivateThenDoesNotDoTheEff
 	aGame moveSpaceship.
 	aGame moveSpaceship.
 	aGame moveSpaceship.
-	aGame usePermanentCard: AccelerationCard toDoEffectFor: nil.
-	aGame moveSpaceship.
 
-	result := Dictionary new.
-	result at: 1 put: 16.
-	result at: 2 put: 13.
-	result at: 3 put: 13.
-
-	self assert: aGame spaceships cellsOfSpaceships equals: result
+	self
+		should: [ aGame usePermanentCard: AccelerationCard toDoEffectFor: nil ]
+		raise: Error
+		withMessage: 'The spaceship does not have this card in hand'
 ]
 
 { #category : 'cancellation' }
@@ -836,26 +831,24 @@ GameCardTest >> test32SpaceshipsTwoChangesCapacityAndOneAnTwoAreAllysThenAmountO
 { #category : 'spaceshipCardHand' }
 GameCardTest >> test33GamePlaysWithDeckWithProbabilisticDistributionThenSpaceshipCardHandAlwaysInitializedWithTwoCards [
 
-	| result aGame |
+	| aGame |
 	gameDeck := EffectManager
 		            manage: (OrderedCollection with: AccelerationCard)
 		            withProbabilitiesDistribution: #( 100 ).
 	aLoadedDie := LoadedDie of: #( 4 ).
-	
-	aGame := Game 
-		numberOfSpaceships: 1 
-		with: aBoardCreator 
-		playWith: aLoadedDie 
-		andGameDeck: gameDeck.
-	aGame usePermanentCard: AccelerationCard toDoEffectFor: nil.
-	aGame usePermanentCard: AccelerationCard toDoEffectFor: nil.
-	aGame usePermanentCard: AccelerationCard toDoEffectFor: nil.
-	aGame moveSpaceship.
 
-	result := Dictionary new.
-	result at: 1 put: 7.
+	aGame := Game
+		         numberOfSpaceships: 1
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
+	aGame usePermanentCard: AccelerationCard toDoEffectFor: nil.
+	aGame usePermanentCard: AccelerationCard toDoEffectFor: nil.
 
-	self assert: aGame spaceships cellsOfSpaceships equals: result
+	self
+		should: [ aGame usePermanentCard: AccelerationCard toDoEffectFor: nil ]
+		raise: Error
+		withMessage: 'The spaceship does not have this card in hand'
 ]
 
 { #category : 'spaceshipCardHand' }
@@ -941,24 +934,23 @@ GameCardTest >> test35SpaceshipFallsOnBlackHoleWithInsufficientFuelUsesAllyFuel 
 GameCardTest >> test36SpaceshipCancelsAllyCardThenAllianceStops [
    | aGame spaceshipOne spaceshipTwo |
 	aLoadedDie := LoadedDie of: #( 9 1 9 1 9 ).
-	
-	aGame := Game 
-		numberOfSpaceships: 2 
-		with: aBoardCreator 
-		playWith: aLoadedDie 
-		andGameDeck: gameDeck.
+
+	aGame := self createGameFor: 2 withDice: aLoadedDie deck: gameDeck.
 	spaceshipOne := aGame spaceships resolve: 1.
 	spaceshipTwo := aGame spaceships resolve: 2.
-	
+
 	aGame usePermanentCard: AllyCard toDoEffectFor: spaceshipTwo.
-	
-	aGame spaceshipId: spaceshipOne useInstantCard: CancellationCard toDoEffectFor: (AllyCard toDoEffectFor: spaceshipTwo).
-	aGame moveSpaceship. 
-	aGame moveSpaceship. 
-	aGame moveSpaceship. 
-	aGame moveSpaceship. 
-	aGame moveSpaceship. 
-	
+
+	aGame
+		spaceshipId: spaceshipOne
+		useInstantCard: CancellationCard
+		toDoEffectFor: (AllyCard toDoEffectFor: spaceshipTwo).
+	aGame moveSpaceship.
+	aGame moveSpaceship.
+	aGame moveSpaceship.
+	aGame moveSpaceship.
+	aGame moveSpaceship.
+
 	self assert: spaceshipTwo amountOfFuel equals: 6
 ]
 
@@ -1324,6 +1316,63 @@ GameCardTest >> test45bSpaceshipPlaysReversePolarityOnHyperJumpWithThreeSpaceshi
 
 	self assert: aGame spaceships cellsOfSpaceships equals: result
 
+]
+
+{ #category : 'redo ' }
+GameCardTest >> testRedoCardAfterReversePolarityOnCellMatchingSpaceshipIdReversesThatCell [
+	| aGame customGameDeck customWormhole |
+	aLoadedDie := LoadedDie of: #( 1 9 ).
+
+	collectionOfCells := OrderedCollection new.
+	30 timesRepeat: [ collectionOfCells add: Cell new ].
+	collectionOfCells at: 2 put: BlackHoleCell new.
+
+	customWormhole := WormholeCreator withBeginning: 20 andEnd: 21.
+	aBoardCreator := BoardCreator
+		                 with: collectionOfCells
+		                 ofLaps: 1
+		                 withWormholeCreator: customWormhole.
+	customGameDeck := LoadedEffectManager manage: (OrderedCollection
+		                  with: ReversePolarityCard
+		                  with: RedoCard).
+	aGame := self createGameFor: 2 withDice: aLoadedDie deck: customGameDeck.
+	aGame usePermanentCard: ReversePolarityCard toDoEffectFor: 6.
+	aGame spaceshipId: 2 useInstantCard: RedoCard toDoEffectFor: 2.
+
+	aGame moveSpaceship.
+
+	self
+		assert: (aGame spaceships collect: [ :s | s turbines ])
+		equals: (OrderedCollection with: 3 with: 2).
+]
+
+{ #category : 'repeat' }
+GameCardTest >> testRepeatCardOnCellWithReversePolarityAppliesReversedEffect [
+	| aGame customGameDeck |
+	aLoadedDie := LoadedDie of: #( 3 9 2 ).
+
+	collectionOfCells := OrderedCollection new.
+	30 timesRepeat: [ collectionOfCells add: Cell new ].
+	collectionOfCells at: 6 put: BlackHoleCell new.
+
+	aBoardCreator := BoardCreator
+		                 with: collectionOfCells
+		                 ofLaps: 1
+		                 withWormholeCreator: aWormholeCreator.
+	customGameDeck := LoadedEffectManager manage: (OrderedCollection
+		                  with: ReversePolarityCard
+		                  with: RepeatCard).
+	aGame := self createGameFor: 2 withDice: aLoadedDie deck: customGameDeck.
+	aGame usePermanentCard: ReversePolarityCard toDoEffectFor: 6.
+
+	aGame moveSpaceship. "Nave 1: 1 -> 4"
+	aGame moveSpaceship. "Nave 2: 1 -> 10"
+	aGame moveSpaceship. "Nave 1: 4 -> 6 (BlackHole con RP -> Nave 2 queda con 2 turbinas)"
+	aGame spaceshipId: 2 useInstantCard: RepeatCard toDoEffectFor: 1. "Repite BlackHole con RP -> Nave 2 queda con 1 turbina"
+
+	self
+		assert: (aGame spaceships collect: [ :s | s turbines ])
+		equals: (OrderedCollection with: 3 with: 1)
 ]
 
 { #category : 'ally' }

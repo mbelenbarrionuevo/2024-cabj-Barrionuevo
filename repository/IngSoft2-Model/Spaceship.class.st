@@ -84,6 +84,11 @@ Spaceship >> loadFuel [
 ]
 
 { #category : 'action' }
+Spaceship >> loseFuel: anAmount [
+	aFuelTank useFuel: anAmount
+]
+
+{ #category : 'action' }
 Spaceship >> loseTurbine [
     turbines := (turbines - 1) max:0.
 

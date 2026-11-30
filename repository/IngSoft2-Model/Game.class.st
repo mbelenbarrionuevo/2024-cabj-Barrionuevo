@@ -223,8 +223,8 @@ Game >> spaceshipId: anId useInstantCard: aCard toDoEffectFor: anObject [
 
 	 | spaceshipCardHand cardInitialized spaceship target |
     spaceship := spaceships resolve: anId. 
-    target := spaceships resolve: anObject. 
-                      
+    
+    target := aCard resolveTarget: anObject in: self.                 
     cardInitialized := aCard toDoEffectFor: target.
     spaceshipCardHand := spaceshipsCardHands at: spaceship.
     (spaceshipCardHand use: aCard) ifTrue: [
@@ -267,7 +267,8 @@ Game >> usePermanentCard: aCard toDoEffectFor: anId [
     target := aCard resolveTarget: anId in: self.                         
     cardInitialized := aCard toDoEffectFor: target.
     currentSpaceshipCardHand := spaceshipsCardHands at: currentSpaceship.
-    (currentSpaceshipCardHand use: aCard) ifFalse: [ ^ self ].
+    (currentSpaceshipCardHand use: aCard) ifFalse: [
+		Error signal: 'The spaceship does not have this card in hand' ].
     cardInitialized
         activateEffectOn: self
         forSpaceship: currentSpaceship

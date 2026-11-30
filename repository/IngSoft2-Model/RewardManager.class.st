@@ -21,7 +21,7 @@ RewardManager >> applyRewardOn: aSpaceship [
 	randomValue := randomProvider next.
 	randomValue < 0.8
 		ifTrue: [ aSpaceship changeCapacity: 1 ]
-		ifFalse: [ aSpaceship changeCapacity: -1 ]
+		ifFalse: [ aSpaceship loseFuel: 1 ]
 ]
 
 { #category : 'initialization' }
