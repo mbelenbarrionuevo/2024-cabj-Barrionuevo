@@ -520,7 +520,7 @@ GameLoadedDieTest >> test23bSpaceshipThrowsMaxRollGetsNegativeRewardCapacityRema
 ]
 
 { #category : 'fuelTests' }
-GameLoadedDieTest >> testWhenSpaceshipRunsOutOfFuelLosesOneTurbine [ 
+GameLoadedDieTest >> test24WhenSpaceshipRunsOutOfFuelLosesOneTurbine [ 
 	| aGame spaceship |
 	aLoadedDie := LoadedDie of: #( 3 ).
 	aGame := Game
@@ -535,4 +535,22 @@ GameLoadedDieTest >> testWhenSpaceshipRunsOutOfFuelLosesOneTurbine [
 
 	self assert: spaceship turbines equals: 2
 
+]
+
+{ #category : 'fuelTests' }
+GameLoadedDieTest >> test25WhenAllSpaceshipsLoseAllTurbinesThenGameIsOver [
+	| aGame |
+	aLoadedDie := LoadedDie of: #( 3 3 3 3 3 3 3 3 3 4 ).
+	aGame := Game
+		         numberOfSpaceships: 1
+		         with: aBoardCreator
+		         playWith: aLoadedDie
+		         andGameDeck: gameDeck.
+
+	9 timesRepeat: [ aGame moveSpaceship ].
+
+	self
+		should: [ aGame moveSpaceship ]
+		raise: Error
+		withMessage: 'The Game is Over'
 ]

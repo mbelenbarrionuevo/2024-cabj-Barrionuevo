@@ -1319,7 +1319,7 @@ GameCardTest >> test45bSpaceshipPlaysReversePolarityOnHyperJumpWithThreeSpaceshi
 ]
 
 { #category : 'redo ' }
-GameCardTest >> testRedoCardAfterReversePolarityOnCellMatchingSpaceshipIdReversesThatCell [
+GameCardTest >> test46RedoCardAfterReversePolarityOnCellMatchingSpaceshipIdReversesThatCell [
 	| aGame customGameDeck customWormhole |
 	aLoadedDie := LoadedDie of: #( 1 9 ).
 
@@ -1347,7 +1347,7 @@ GameCardTest >> testRedoCardAfterReversePolarityOnCellMatchingSpaceshipIdReverse
 ]
 
 { #category : 'repeat' }
-GameCardTest >> testRepeatCardOnCellWithReversePolarityAppliesReversedEffect [
+GameCardTest >> test47RepeatCardOnCellWithReversePolarityAppliesReversedEffect [
 	| aGame customGameDeck |
 	aLoadedDie := LoadedDie of: #( 3 9 2 ).
 
@@ -1376,7 +1376,7 @@ GameCardTest >> testRepeatCardOnCellWithReversePolarityAppliesReversedEffect [
 ]
 
 { #category : 'ally' }
-GameCardTest >> testSpaceshipPlaysReversePolarityOnCellMatchingSpaceshipIdThenEffectIsReversed [
+GameCardTest >> test48SpaceshipPlaysReversePolarityOnCellMatchingSpaceshipIdThenEffectIsReversed [
 	| aGame customGameDeck customWormhole |
 	aLoadedDie := LoadedDie of: #( 1 9 ).
 
@@ -1404,7 +1404,7 @@ GameCardTest >> testSpaceshipPlaysReversePolarityOnCellMatchingSpaceshipIdThenEf
 ]
 
 { #category : 'ally' }
-GameCardTest >> testWhenAllysRunOutOfFuelThenBothLoseOneTurbine [ 
+GameCardTest >> test49WhenAllysRunOutOfFuelThenBothLoseOneTurbine [ 
 	| aGame spaceshipOne spaceshipTwo |
 	aLoadedDie := LoadedDie of: #( 7 7 ).
 	aGame := Game 

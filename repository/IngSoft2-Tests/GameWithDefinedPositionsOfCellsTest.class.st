@@ -394,7 +394,7 @@ GameWithDefinedPositionsOfCellsTest >> test11SpaceshipFallsOnBlackHoleWithoutFue
 ]
 
 { #category : 'black hole' }
-GameWithDefinedPositionsOfCellsTest >> testSpaceshipEntersBlackHoleLosesOneTurbine [ 
+GameWithDefinedPositionsOfCellsTest >> test12SpaceshipEntersBlackHoleLosesOneTurbine [ 
 	| aGame spaceshipOne |
 	aLoadedDie := LoadedDie of: #( 5 6 ).
 	aGame := Game
@@ -411,7 +411,7 @@ GameWithDefinedPositionsOfCellsTest >> testSpaceshipEntersBlackHoleLosesOneTurbi
 ]
 
 { #category : 'hyper gravity' }
-GameWithDefinedPositionsOfCellsTest >> testSpaceshipFailsToExitHyperGravityLosesOneTurbine [ 
+GameWithDefinedPositionsOfCellsTest >> test13SpaceshipFailsToExitHyperGravityLosesOneTurbine [ 
 	| aGame spaceshipOne |
 	aLoadedDie := LoadedDie of: #( 7 2 ).
 	aGame := Game
@@ -429,7 +429,7 @@ GameWithDefinedPositionsOfCellsTest >> testSpaceshipFailsToExitHyperGravityLoses
 ]
 
 { #category : 'black hole' }
-GameWithDefinedPositionsOfCellsTest >> testSpaceshipFallsOnBlackHoleAndDepletesFuelLosingTwoTurbines [ 
+GameWithDefinedPositionsOfCellsTest >> test14SpaceshipFallsOnBlackHoleAndDepletesFuelLosingTwoTurbines [ 
 	| aGame spaceshipOne |
 	aLoadedDie := LoadedDie of: #( 9 6 ).
 	aGame := Game
@@ -447,7 +447,7 @@ GameWithDefinedPositionsOfCellsTest >> testSpaceshipFallsOnBlackHoleAndDepletesF
 ]
 
 { #category : 'moon walk' }
-GameWithDefinedPositionsOfCellsTest >> testSpaceshipWithZeroTurbinesCanStillBeMovedByMoonWalk [ 
+GameWithDefinedPositionsOfCellsTest >> test15SpaceshipWithZeroTurbinesCanStillBeMovedByMoonWalk [ 
 	| aGame spaceshipOne spaceshipTwo |
 	aLoadedDie := LoadedDie of: #( 9 6 ).
 	aGame := Game
