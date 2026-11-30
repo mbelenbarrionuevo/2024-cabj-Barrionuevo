@@ -530,8 +530,8 @@ GameLoadedDieTest >> testWhenSpaceshipRunsOutOfFuelLosesOneTurbine [
 		         andGameDeck: gameDeck.
 	spaceship := aGame spaceships resolve: 1.
 
-	aGame moveSpaceship. "Gasta 3 de nafta (le quedan 3)"
-	aGame moveSpaceship. "Gasta 3 de nafta -> llega a 0 -> pierde 1 turbina"
+	aGame moveSpaceship. 
+	aGame moveSpaceship. 
 
 	self assert: spaceship turbines equals: 2
 

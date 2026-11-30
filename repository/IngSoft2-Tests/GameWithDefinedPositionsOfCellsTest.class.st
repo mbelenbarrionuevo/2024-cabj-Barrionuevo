@@ -421,8 +421,8 @@ GameWithDefinedPositionsOfCellsTest >> testSpaceshipFailsToExitHyperGravityLoses
 		         andGameDeck: gameDeck.
 	spaceshipOne := aGame spaceships resolve: 1.
 
-	aGame moveSpaceship. "Saca 7, cae en la casilla 8 (HyperGravity)"
-	aGame moveSpaceship. "Saca 2 (< 3), no supera la gravedad -> pierde 1 turbina"
+	aGame moveSpaceship. 
+	aGame moveSpaceship. 
 
 	self assert: spaceshipOne turbines equals: 2
 
@@ -439,8 +439,8 @@ GameWithDefinedPositionsOfCellsTest >> testSpaceshipFallsOnBlackHoleAndDepletesF
 		         andGameDeck: gameDeck.
 	spaceshipOne := aGame spaceships resolve: 1.
 
-	aGame moveSpaceship. "Llega a casilla 10, le quedan 9 de nafta"
-	aGame moveSpaceship. "Cae en BlackHole (-1 turbina), retrocede 4 y agota nafta (-1 turbina)"
+	aGame moveSpaceship. 
+	aGame moveSpaceship. 
 
 	self assert: spaceshipOne turbines equals: 1
 
@@ -458,14 +458,12 @@ GameWithDefinedPositionsOfCellsTest >> testSpaceshipWithZeroTurbinesCanStillBeMo
 	spaceshipOne := aGame spaceships resolve: 1.
 	spaceshipTwo := aGame spaceships resolve: 2.
 
-	aGame moveSpaceship. "Nave 1 avanza a la casilla 10 (1 + 9)"
+	aGame moveSpaceship. 
 	
-	"Nave 1 pierde sus turbinas y queda fuera de carrera"
 	spaceshipOne loseTurbine; loseTurbine; loseTurbine.
 	self deny: spaceshipOne hasTurbines.
 
-	aGame moveSpaceship. "Nave 2 avanza a la casilla 7 (1 + 6 = 7: MoonWalk)"
-	"El MoonWalk empuja a todas las demás naves 4 casillas hacia atrás: 10 - 4 = 6"
+	aGame moveSpaceship. 
 
 	self assert: spaceshipOne position cell equals: 6
 

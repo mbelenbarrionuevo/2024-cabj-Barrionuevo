@@ -1252,7 +1252,7 @@ GameCardTest >> test44SpaceshipPlaysReversePolarityOnHyperGravityThenAllOtherSpa
 
 { #category : 'spaceshipCardHand' }
 GameCardTest >> test45SpaceshipPlaysReversePolarityOnHyperJumpThenAllOtherSpaceshipsJump [
-	| aGame result customGameDeck aConversor aRewardManager |
+	| aGame result customGameDeck aConversor  |
 	aLoadedDie := LoadedDie of: #( 3 9 2 ). 
 	
 	collectionOfCells := OrderedCollection new.
@@ -1304,15 +1304,15 @@ GameCardTest >> test45bSpaceshipPlaysReversePolarityOnHyperJumpWithThreeSpaceshi
 	aGame := self createGameFor: 3 withDice: aLoadedDie deck: customGameDeck.
 	aGame usePermanentCard: ReversePolarityCard toDoEffectFor: 6.
 
-	aGame moveSpaceship. "Nave 1: 1 + 3 = 4"
-	aGame moveSpaceship. "Nave 2: 1 + 9 = 10 (le quedan 9 de nafta)"
-	aGame moveSpaceship. "Nave 3: 1 + 9 = 10 (le quedan 9 de nafta)"
-	aGame moveSpaceship. "Nave 1: 4 + 2 = 6 (HyperJump con RP -> saltan Nave 2 y Nave 3)"
+	aGame moveSpaceship. 
+	aGame moveSpaceship. 
+	aGame moveSpaceship. 
+	aGame moveSpaceship. 
 
 	result := Dictionary new.
 	result at: 1 put: 6.
-	result at: 2 put: 15. "10 + 5"
-	result at: 3 put: 15. "10 + 5 (debe saltar lo mismo que Nave 2)"
+	result at: 2 put: 15. 
+	result at: 3 put: 15. 
 
 	self assert: aGame spaceships cellsOfSpaceships equals: result
 
@@ -1365,10 +1365,10 @@ GameCardTest >> testRepeatCardOnCellWithReversePolarityAppliesReversedEffect [
 	aGame := self createGameFor: 2 withDice: aLoadedDie deck: customGameDeck.
 	aGame usePermanentCard: ReversePolarityCard toDoEffectFor: 6.
 
-	aGame moveSpaceship. "Nave 1: 1 -> 4"
-	aGame moveSpaceship. "Nave 2: 1 -> 10"
-	aGame moveSpaceship. "Nave 1: 4 -> 6 (BlackHole con RP -> Nave 2 queda con 2 turbinas)"
-	aGame spaceshipId: 2 useInstantCard: RepeatCard toDoEffectFor: 1. "Repite BlackHole con RP -> Nave 2 queda con 1 turbina"
+	aGame moveSpaceship. 
+	aGame moveSpaceship. 
+	aGame moveSpaceship. 
+	aGame spaceshipId: 2 useInstantCard: RepeatCard toDoEffectFor: 1. 
 
 	self
 		assert: (aGame spaceships collect: [ :s | s turbines ])
@@ -1395,7 +1395,7 @@ GameCardTest >> testSpaceshipPlaysReversePolarityOnCellMatchingSpaceshipIdThenEf
 	aGame := self createGameFor: 2 withDice: aLoadedDie deck: customGameDeck.
 	aGame usePermanentCard: ReversePolarityCard toDoEffectFor: 2.
 
-	aGame moveSpaceship. "Nave 1: 1 + 1 = 2 (cae en BlackHole con RP en casilla 2)"
+	aGame moveSpaceship. 
 
 	self
 		assert: (aGame spaceships collect: [ :s | s turbines ])
@@ -1420,7 +1420,7 @@ GameCardTest >> testWhenAllysRunOutOfFuelThenBothLoseOneTurbine [
 	aGame moveSpaceship.
 	aGame moveSpaceship.
 	aGame moveSpaceship.
-	aGame moveSpaceship. "En este 4to turno se agota el combustible aliado"
+	aGame moveSpaceship. 
 
 	self assert: spaceshipOne turbines equals: 2.
 	self assert: spaceshipTwo turbines equals: 2
