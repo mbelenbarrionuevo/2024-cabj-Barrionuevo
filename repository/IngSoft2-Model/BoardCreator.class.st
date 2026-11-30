@@ -14,8 +14,9 @@ Class {
 BoardCreator class >> with: collectionOfCells ofLaps: numberOfLaps withWormholeCreator: aWormholeCreator [
 
 	collectionOfCells do: [ :cell |
-		[ cell targetType ] on: MessageNotUnderstood do: [
-			Error signal: 'A board creator must receive a collection of cells' ] ].
+	(cell respondsTo: #applyEffectTo:on:) ifFalse: [
+		Error signal: 'A board creator must receive a collection of cells' ] ].
+	
 	^ self new
 		  initializeWith: collectionOfCells
 		  ofLaps: numberOfLaps

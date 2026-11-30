@@ -26,6 +26,11 @@ MoonWalkCell >> initializeWithValueToMove: aValue [
 ]
 
 { #category : 'initialization' }
-MoonWalkCell >> targetType [
-    ^ #allExceptSingle
+MoonWalkCell >> targetsIn: aGame landingSpaceship: aSpaceship reversed: isReversed [ 
+    | allSpaceships |
+    allSpaceships := aGame spaceships collect: [ :s | s ].
+    isReversed
+        ifTrue: [ ^ OrderedCollection with: aSpaceship ]
+        ifFalse: [ ^ allSpaceships copyWithout: aSpaceship ]
+
 ]

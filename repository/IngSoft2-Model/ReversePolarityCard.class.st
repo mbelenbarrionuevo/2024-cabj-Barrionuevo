@@ -9,6 +9,11 @@ Class {
 }
 
 { #category : 'instance creation' }
+ReversePolarityCard class >> resolveTarget: aCellIndex in: aGame [
+	^ aCellIndex
+]
+
+{ #category : 'instance creation' }
 ReversePolarityCard class >> toDoEffectFor: aCellIndex [
     ^ self new initializeToDoEffectFor: aCellIndex
 ]

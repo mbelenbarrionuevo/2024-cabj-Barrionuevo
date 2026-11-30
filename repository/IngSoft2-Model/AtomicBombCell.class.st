@@ -11,7 +11,10 @@ AtomicBombCell >> applyBaseEffectTo: aSpaceship on: aGame [
 ]
 
 { #category : 'action' }
-AtomicBombCell >> targetType [
-    ^ #all
+AtomicBombCell >> targetsIn: aGame landingSpaceship: aSpaceship reversed: isReversed [ 
+    isReversed
+        ifTrue: [ ^ OrderedCollection new ]
+        ifFalse: [ ^ aGame spaceships collect: [ :s | s ] ]
+
 
 ]

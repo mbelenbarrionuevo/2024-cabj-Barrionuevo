@@ -995,6 +995,36 @@ GameCardTest >> test37SpaceshipPlaysReversePolarityOnBlackHoleThenAllOtherSpaces
 ]
 
 { #category : 'spaceshipCardHand' }
+GameCardTest >> test37bSpaceshipPlaysReversePolarityOnBlackHoleThenAllOtherSpaceshipsLoseOneTurbine [
+	| aGame customGameDeck |
+	aLoadedDie := LoadedDie of: #( 3 9 2 ).
+
+	collectionOfCells := OrderedCollection new.
+	30 timesRepeat: [ collectionOfCells add: Cell new ].
+	collectionOfCells at: 6 put: BlackHoleCell new.
+
+	aBoardCreator := BoardCreator
+		                 with: collectionOfCells
+		                 ofLaps: 1
+		                 withWormholeCreator: aWormholeCreator.
+	customGameDeck := LoadedEffectManager manage: (OrderedCollection
+		                  with: ReversePolarityCard
+		                  with: ReversePolarityCard).
+	aGame := self createGameFor: 2 withDice: aLoadedDie deck: customGameDeck.
+	aGame usePermanentCard: ReversePolarityCard toDoEffectFor: 6.
+
+	aGame moveSpaceship.
+	aGame moveSpaceship.
+	aGame moveSpaceship.
+	
+	self
+	assert: (aGame spaceships collect: [ :s | s turbines ])
+	equals: (OrderedCollection with: 3 with: 2).
+
+
+]
+
+{ #category : 'spaceshipCardHand' }
 GameCardTest >> test38SpaceshipPlaysReversePolarityOnMoonWalkThenOnlyLandingSpaceshipMoves [
 	| aGame result customGameDeck aRewardManager |
 	aLoadedDie := LoadedDie of: #( 3 9 2 ). 
@@ -1256,6 +1286,72 @@ GameCardTest >> test45SpaceshipPlaysReversePolarityOnHyperJumpThenAllOtherSpaces
 	result at: 1 put: 6.
 	result at: 2 put: 15.
 	self assert: aGame spaceships cellsOfSpaceships equals: result
+]
+
+{ #category : 'spaceshipCardHand' }
+GameCardTest >> test45bSpaceshipPlaysReversePolarityOnHyperJumpWithThreeSpaceshipsThenAllOtherJumpTheSameDistance [ 
+	| aGame result customGameDeck aConversor values |
+	aLoadedDie := LoadedDie of: #( 3 9 9 2 ).
+
+	collectionOfCells := OrderedCollection new.
+	30 timesRepeat: [ collectionOfCells add: Cell new ].
+
+	aConversor := Conversor totalCells: 30 convertionValue: 30.
+	values := OrderedCollection
+		          with: (Parsecs ofValue: 5)
+		          with: (Parsecs ofValue: 2).
+	collectionOfCells at: 6 put: (HyperJumpCell withConversor: aConversor andValues: values).
+
+	aBoardCreator := BoardCreator
+		                 with: collectionOfCells
+		                 ofLaps: 1
+		                 withWormholeCreator: aWormholeCreator.
+	customGameDeck := LoadedEffectManager manage: (OrderedCollection
+		                  with: ReversePolarityCard
+		                  with: ReversePolarityCard).
+	aGame := self createGameFor: 3 withDice: aLoadedDie deck: customGameDeck.
+	aGame usePermanentCard: ReversePolarityCard toDoEffectFor: 6.
+
+	aGame moveSpaceship. "Nave 1: 1 + 3 = 4"
+	aGame moveSpaceship. "Nave 2: 1 + 9 = 10 (le quedan 9 de nafta)"
+	aGame moveSpaceship. "Nave 3: 1 + 9 = 10 (le quedan 9 de nafta)"
+	aGame moveSpaceship. "Nave 1: 4 + 2 = 6 (HyperJump con RP -> saltan Nave 2 y Nave 3)"
+
+	result := Dictionary new.
+	result at: 1 put: 6.
+	result at: 2 put: 15. "10 + 5"
+	result at: 3 put: 15. "10 + 5 (debe saltar lo mismo que Nave 2)"
+
+	self assert: aGame spaceships cellsOfSpaceships equals: result
+
+]
+
+{ #category : 'ally' }
+GameCardTest >> testSpaceshipPlaysReversePolarityOnCellMatchingSpaceshipIdThenEffectIsReversed [
+	| aGame customGameDeck customWormhole |
+	aLoadedDie := LoadedDie of: #( 1 9 ).
+
+	collectionOfCells := OrderedCollection new.
+	30 timesRepeat: [ collectionOfCells add: Cell new ].
+	collectionOfCells at: 2 put: BlackHoleCell new.
+
+	customWormhole := WormholeCreator withBeginning: 20 andEnd: 21.
+	aBoardCreator := BoardCreator
+		                 with: collectionOfCells
+		                 ofLaps: 1
+		                 withWormholeCreator: customWormhole.
+	customGameDeck := LoadedEffectManager manage: (OrderedCollection
+		                  with: ReversePolarityCard
+		                  with: ReversePolarityCard).
+	aGame := self createGameFor: 2 withDice: aLoadedDie deck: customGameDeck.
+	aGame usePermanentCard: ReversePolarityCard toDoEffectFor: 2.
+
+	aGame moveSpaceship. "Nave 1: 1 + 1 = 2 (cae en BlackHole con RP en casilla 2)"
+
+	self
+		assert: (aGame spaceships collect: [ :s | s turbines ])
+		equals: (OrderedCollection with: 3 with: 2).
+
 ]
 
 { #category : 'ally' }

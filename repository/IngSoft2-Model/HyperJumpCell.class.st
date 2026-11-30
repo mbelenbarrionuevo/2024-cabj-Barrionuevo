@@ -18,12 +18,13 @@ HyperJumpCell class >> withConversor: aConversor andValues: aCollection [
 ]
 
 { #category : 'action' }
-HyperJumpCell >> applyBaseEffectTo: aSpaceship on: aGame [
-    | convertionOfNextValue |
-    convertionOfNextValue := conversor convert: currentValue.
-    previousValue := currentValue.
-    self nextValue.
-    aGame move: aSpaceship a: convertionOfNextValue
+HyperJumpCell >> applyEffectToAll: targets on: aGame [
+	| jumpDistance |
+	targets ifEmpty: [ ^ self ].
+	jumpDistance := conversor convert: currentValue.
+	previousValue := currentValue.
+	self nextValue.
+	targets do: [ :target | aGame move: target a: jumpDistance ]
 ]
 
 { #category : 'initialization' }

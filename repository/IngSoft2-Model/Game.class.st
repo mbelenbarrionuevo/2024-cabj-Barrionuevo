@@ -44,13 +44,6 @@ Game >> ally: aSpaceshipOrIdOne with: aSpaceshipOrIdTwo [
     anAllyTankManager ally: firstSpaceship with: secondSpaceship
 ]
 
-{ #category : 'accessing' }
-Game >> applyEffectOf: aCell to: aSpaceship [
-    | targets |
-	targets := self resolveTargetsFor: aCell landingSpaceship: aSpaceship.
-	targets do: [ :target | aCell applyBaseEffectTo: target on: self ]
-]
-
 { #category : 'action' }
 Game >> applyHyperGravityOn: aSpaceshipOrId withValue: aValue [
 
@@ -97,15 +90,6 @@ Game >> checkMoveIsPossible: aDistance for: aSpaceship [
 ]
 
 { #category : 'action' }
-Game >> effectiveTargetTypeFor: normalTargetType isReversed: isReversed [
-	isReversed ifFalse: [ ^ normalTargetType ].
-	normalTargetType = #single ifTrue: [ ^ #allExceptSingle ].
-	normalTargetType = #allExceptSingle ifTrue: [ ^ #single ].
-	normalTargetType = #all ifTrue: [ ^ #none ].
-	^ normalTargetType
-]
-
-{ #category : 'action' }
 Game >> giveOneCardTo: aSpaceship [
 
 	(spaceshipsCardHands at: aSpaceship) gainACard
@@ -137,6 +121,14 @@ Game >> initializeNumberOfSpaceships: anAmount with: aBoardCreator playWith: aCo
 	spaceshipsWithHyperGravity := Dictionary new.
 
 	board := aBoardCreator createBoard
+]
+
+{ #category : 'results' }
+Game >> isReversedCell: aCell [
+	| cellIndex activeCards |
+	cellIndex := board indexOf: aCell.
+	activeCards := aActiveDeck activeReversePolarityCardsFor: cellIndex.
+	^ activeCards size odd
 ]
 
 { #category : 'accessing' }
@@ -215,21 +207,6 @@ Game >> resetSpaceshipsToCellOne [
 	spaceships each: [ :arg1 | arg1 resetToOne ]
 ]
 
-{ #category : 'action' }
-Game >> resolveTargetsFor: aCell landingSpaceship: aSpaceship [
-     | cellIndex activeCards isReversed effectiveTargetType allSpaceships |
-	cellIndex := board indexOf: aCell.
-	activeCards := aActiveDeck activeReversePolarityCardsFor: cellIndex.
-	isReversed := activeCards size odd.
-	
-	effectiveTargetType := self effectiveTargetTypeFor: aCell targetType isReversed: isReversed.
-	allSpaceships := spaceships collect: [ :s | s ].
-	effectiveTargetType = #single ifTrue: [ ^ OrderedCollection with: aSpaceship ].
-	effectiveTargetType = #allExceptSingle ifTrue: [ ^ allSpaceships copyWithout: aSpaceship ].
-	effectiveTargetType = #all ifTrue: [ ^ allSpaceships ].
-	^ OrderedCollection new
-]
-
 { #category : 'results' }
 Game >> rewardManager [
     ^ rewardManager ifNil: [ rewardManager := RewardManager withRandomProvider: Random new ]
@@ -284,11 +261,11 @@ Game >> throwDiceAndCheckEffects [
 { #category : 'activation' }
 Game >> usePermanentCard: aCard toDoEffectFor: anId [
 
-	| currentSpaceshipCardHand cardInitialized currentSpaceship targetSpaceship |
+	| currentSpaceshipCardHand cardInitialized currentSpaceship target|
     currentSpaceship := turnManager spaceshipPlaying.
-    targetSpaceship := spaceships resolve: anId. 
-                               
-    cardInitialized := aCard toDoEffectFor: targetSpaceship.
+  
+    target := aCard resolveTarget: anId in: self.                         
+    cardInitialized := aCard toDoEffectFor: target.
     currentSpaceshipCardHand := spaceshipsCardHands at: currentSpaceship.
     (currentSpaceshipCardHand use: aCard) ifFalse: [ ^ self ].
     cardInitialized

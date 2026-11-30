@@ -9,6 +9,11 @@ Class {
 }
 
 { #category : 'instance creation' }
+Card class >> resolveTarget: aTarget in: aGame [
+	^ aGame spaceships resolve: aTarget
+]
+
+{ #category : 'instance creation' }
 Card class >> toDoEffectFor: aSpaceshipId [
 
 	^ self new initializeToDoEffectFor: aSpaceshipId

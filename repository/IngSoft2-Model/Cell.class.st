@@ -12,11 +12,25 @@ Cell >> applyBaseEffectTo: aSpaceship on: aGame [
 { #category : 'action' }
 Cell >> applyEffectTo: aSpaceship on: aGame [
 	
-	aGame applyEffectOf: self to: aSpaceship
-	
+	| targets |
+	targets := self
+		           targetsIn: aGame
+		           landingSpaceship: aSpaceship
+		           reversed: (aGame isReversedCell: self).
+	self applyEffectToAll: targets on: aGame
 ]
 
 { #category : 'action' }
-Cell >> targetType [
-    ^ #single
+Cell >> applyEffectToAll: targets on: aGame [
+	targets do: [ :target | self applyBaseEffectTo: target on: aGame ]
+]
+
+{ #category : 'action' }
+Cell >> targetsIn: aGame landingSpaceship: aSpaceship reversed: isReversed [
+
+| allSpaceships |
+allSpaceships := aGame spaceships collect: [ :s | s ]. 
+isReversed
+ 		ifTrue: [ ^ allSpaceships copyWithout: aSpaceship ]
+		ifFalse: [ ^ OrderedCollection with: aSpaceship ]
 ]
